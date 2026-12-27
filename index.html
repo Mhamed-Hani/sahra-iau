@@ -7,8 +7,8 @@
 <meta name="description" content="شرح رياضيات لطلاب جامعة الإمام عبدالرحمن بن فيصل بالدمام: كالكلس، معادلات تفاضلية، جبر خطي، احتمالات وإحصاء. ميتنج خاص أو جماعي، أو نسجّلك الجزء اللي عليك. سهرة جهة مستقلة وليست تابعة للجامعة.">
 <meta name="theme-color" content="#0E1631">
 <meta property="og:title" content="سهرة · رياضيات طلاب جامعة الإمام عبدالرحمن بن فيصل">
-<meta property="og:description" content="ارفع منهجك، نتّفق على السعر، وتشوف فيديو تجريبي من ملفاتك. ميتنج خاص ٣٠ ر.س للساعة وجماعي ٢٠ في عرض الفاينل. جهة مستقلة.">
-<meta property="og:image" content="https://mhamed-hani.github.io/sahra-iau/img/og.jpg">
+<meta property="og:description" content="ارفع منهجك، وتشوف فيديو تجريبي من ملفاتك. ميتنج خاص أو جماعي، وعرض خاص بمناسبة الفاينل. جهة مستقلة.">
+<meta property="og:image" content="https://mhamed-hani.github.io/sahra-iau/img/og-2.jpg">
 <meta property="og:url" content="https://mhamed-hani.github.io/sahra-iau/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,11 +32,11 @@
         <p class="hand">خلّ هالورقة تنحل قبله.</p>
         <p class="lead">فريق من المهندسين متخصص في شرح الرياضيات لطلاب الجامعة. ارفع منهجك، نتّفق على السعر، ونرسل لك فيديو تجريبي من ملفاتك، وبعدها تختار: ميتنج أو شرح مسجّل.</p>
         <div class="count">
-          <div><b id="cRate">٣٠</b><span>ر.س الساعة · ميتنج خاص</span></div>
-          <div><b id="cGroup">٢٠</b><span>ر.س الساعة للطالب · جماعي</span></div>
+          <div><b>١:١</b><span>ميتنج خاص معك لحالك</span></div>
+          <div><b>٦</b><span>طلاب بحد أقصى · جماعي</span></div>
         </div>
         <p class="refbar on offerbar" id="offerbar"></p>
-        <p class="refbar on">📅 اختبارك قرّب؟ ارفع الجزء اللي عليك الحين، واكتب لنا تاريخه.</p>
+        <p class="refbar on">📅 اختبارك قرّب؟ ارفع الجزء اللي عليك الحين.</p>
         <p class="indep">سهرة جهة مستقلة وليست تابعة للجامعة.</p>
       </div>
 
@@ -49,7 +49,7 @@
           </div>
           <div class="grade" aria-live="polite">
             <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6C22 4 5 26 7 52c2 27 26 43 50 40 25-3 38-24 36-46C91 22 72 6 44 9"/></svg>
-            <span><b id="gNum">٣٠</b><i id="gUnit" style="font-style:normal">ر.س</i></span>
+            <span><b id="gNum">؟</b><i id="gUnit" style="font-style:normal">السعر</i></span>
           </div>
         </div>
         <table class="grid">
@@ -121,7 +121,7 @@
   <section class="band" id="book" style="background:var(--night2)">
     <div class="in" style="max-width:720px">
       <h2 class="sec-t">استمارة الحجز</h2>
-      <p class="sec-s">دقيقتين: ارفع الجزء اللي عليك، واختر العرض، وقول لنا متى اختبارك. ما تدفع الحين. <a id="waBook" href="#" target="_blank" rel="noopener" style="color:var(--lamp);font-weight:700">أسرع؟ كلّمنا واتساب</a></p>
+      <p class="sec-s">ارفع الجزء اللي عليك، واكتب اسمك ورقمك، وبس. ما تدفع الحين. <a id="waBook" href="#" target="_blank" rel="noopener" style="color:var(--lamp);font-weight:700">أسرع؟ كلّمنا واتساب</a></p>
       <form class="paper form" id="bookForm" name="booking" novalidate>
         <p class="hp"><label>خلّها فاضية <input name="bot" tabindex="-1" autocomplete="off"></label></p>
         <div class="head"><div><h2>استمارة الحجز</h2><p>رقم الطلب: <b id="oid" dir="ltr"></b></p></div></div>
@@ -131,19 +131,13 @@
           <label for="fNote">أو اكتب الفصول اللي عليك <small>(وكود المقرر)</small></label>
           <textarea id="fNote" name="note" rows="3" maxlength="1000" placeholder="مثلًا: MATH 233 · قاعدة السلسلة والتكامل بالتعويض"></textarea>
         </div>
-        <label for="fSvc">٢) العرض <small>(تقدر تغيّره بعد الفيديو التجريبي)</small></label>
-        <select id="fSvc" name="service"></select>
         <div class="row">
-          <div><label for="fName">الاسم</label><input id="fName" name="name" required maxlength="60" autocomplete="name" placeholder="اسمك"></div>
-          <div><label for="fPhone">رقم الجوال (واتساب)</label><input id="fPhone" name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" maxlength="24"></div>
-          <div><label for="fTg">يوزر تليجرام (لو عندك)</label><input id="fTg" name="tg" dir="ltr" autocomplete="off" maxlength="33" placeholder="@username"></div>
-          <div><label for="fCollege">الكلية / التخصص</label><input id="fCollege" name="college" maxlength="60" placeholder="مثلًا: الهندسة"></div>
-          <div><label for="fSubj">المقرر</label><select id="fSubj" name="course"></select></div>
-          <div id="mhBox"><label for="fMH">كم ساعة تحتاج تقريبًا؟</label><select id="fMH" name="meetHours"><option value="1">ساعة</option><option value="2" selected>ساعتين</option><option value="3">٣ ساعات</option><option value="4">٤ ساعات</option><option value="5">٥ ساعات أو أكثر</option><option value="0">ما أدري، قدّروها أنتم</option></select></div>
+          <div><label for="fSubj">٢) المقرر</label><select id="fSubj" name="course"></select></div>
+          <div><label for="fSvc">العرض <small>(تقدر تغيّره بعدين)</small></label><select id="fSvc" name="service"></select></div>
         </div>
         <div class="row">
-          <div><label for="fExamDate">٣) تاريخ اختبارك <small>(من بوابة الجامعة)</small></label><input id="fExamDate" name="examDate" type="date"></div>
-          <div><label for="fContact">نكلمك على</label><select id="fContact" name="contact"><option value="whatsapp">واتساب</option><option value="telegram">تليجرام</option></select></div>
+          <div><label for="fName">٣) الاسم</label><input id="fName" name="name" required maxlength="60" autocomplete="name" placeholder="اسمك"></div>
+          <div><label for="fPhone">رقم الجوال (واتساب)</label><input id="fPhone" name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" maxlength="24"></div>
         </div>
         <input type="hidden" name="order" id="fOrder"><input type="hidden" name="price" id="fPrice"><input type="hidden" name="exam" id="fExam">
         <ul class="sum" id="sum"></ul>
