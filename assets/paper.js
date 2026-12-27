@@ -20,7 +20,7 @@ const SVC = [
 const svcOf = k => SVC.find(x => x.k === k) || SVC[0];
 const meet = k => k === "private" || k === "group";
 const allCourses = [...D.order, "other"];
-const cl = k => { const c = D.courses[k]; return c ? `${c.name} · ${c.code}` : "مقرر رياضيات ثاني (اكتبه في المنهج)"; };
+const cl = k => { const c = D.courses[k]; return c ? [c.name, c.code, c.term].filter(Boolean).join(" · ") : "مقرر رياضيات ثاني (اكتبه في المنهج)"; };
 const letters = ["أ","ب","ج"];
 const ring = "M18 30C10 8 120 2 300 6c160 3 260 6 262 24 2 20-150 26-300 24C120 52 20 50 14 34";
 const wa = t => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
@@ -81,8 +81,9 @@ function render(){
   $("#gUnit").textContent = meet(st.s) ? "ر.س" : "بالاتفاق";
   $("#goTop").textContent = `سلّم الورقة واحجز ${meet(st.s) ? svcOf(st.s).name : "شرحك"}`;
 
-  $("#sylSub").textContent = `${c.name} (${c.code}) لطلاب ${C.uni}. المواضيع من منهج السنة اللي فاتت على كتاب Thomas، ومنهجك اللي ترفعه هو المرجع.`;
-  $("#sylList").innerHTML = c.chapters.map((ch,i) => `<div class="ch">
+  const tags = [c.code, c.term].filter(Boolean).join(" · ");
+  $("#sylSub").textContent = `${c.name}${tags ? ` (${tags})` : ""} لطلاب ${C.uni}. ` + (c.chapters ? "المواضيع من منهج السنة اللي فاتت على كتاب Thomas، ومنهجك اللي ترفعه هو المرجع." : "منهجك اللي ترفعه هو المرجع.");
+  $("#sylList").innerHTML = !c.chapters ? `<div class="ch"><span class="num">✎</span><div><h4>ارفع منهج المقرر</h4><p>ارفع الفصول اللي عليك (PDF أو صورة) ونمشي عليها.</p></div><a class="free" href="#book">ارفع منهجك</a></div>` : c.chapters.map((ch,i) => `<div class="ch">
     <span class="num">${ar(i+1)}</span>
     <div><h4>${esc(ch.t)}</h4><p>${ch.l.map(esc).join(" · ")}</p></div>
     <span class="t" dir="ltr">${esc(ch.s)}</span></div>`).join("");
@@ -141,7 +142,7 @@ $("#bookForm").addEventListener("submit", async e => {
   const v = {
     order: data.get("order"), name, phone, tg,
     uni: C.uni, college: cut(data.get("college"), 60),
-    course: c ? `${c.name} · ${C.tag} (${c.code})` : `مقرر ثاني · ${C.tag}`,
+    course: c ? `${c.name} · ${C.tag}${c.code ? ` (${c.code})` : ""}` : `مقرر ثاني · ${C.tag}`,
     package: m ? x.name + (mh ? ` · ${$("#fMH").selectedOptions[0].text} × ${rate(svc)} ر.س` : ` · ${rate(svc)} ر.س للساعة`) : x.long,
     service: svc, meetHours: mh || "", code: "", price: data.get("price"),
     exam: examIso || data.get("exam"), examIso,
