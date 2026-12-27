@@ -118,7 +118,9 @@ $("#fSubj").addEventListener("change", e => { if (D.courses[e.target.value]) { s
 $("#fMH").addEventListener("change", formSum);
 
 /* ─── الإرسال لسيرفر سهرة (نفس الشيت). نفس حدود Code.gs ─── */
-const phoneOk = v => /^(\+?9665\d{8}|05\d{8}|5\d{8}|\+?\d{10,15})$/.test(v.replace(/[\s-]/g, ""));
+/* الكيبورد العربي يكتب ٠٥٥، واللصق من جهات الاتصال يجيب علامات اتجاه مخفية: نحوّلها قبل الفحص والإرسال */
+const tel = v => String(v || "").replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15).replace(/[\s\-().\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/^00/, "+");
+const phoneOk = v => /^(\+?9665\d{8}|05\d{8}|5\d{8}|\+?\d{10,15})$/.test(v);
 const MAX_FILE = 8 * 1024 * 1024, OK_FILE = ["application/pdf", "image/jpeg", "image/png", "image/webp", "image/heic"];
 const fileOk = x => x.size <= MAX_FILE && OK_FILE.includes(x.type);
 const b64 = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(file); });
@@ -128,7 +130,7 @@ $("#bookForm").addEventListener("submit", async e => {
   const f = e.target, data = new FormData(f), err = $("#err"), btn = $("#send");
   err.textContent = "";
   if (data.get("bot")) return;
-  const name = cut(data.get("name"), 60), phone = cut(data.get("phone"), 16), note = cut(data.get("note"), 1000);
+  const name = cut(data.get("name"), 60), phone = tel(data.get("phone")), note = cut(data.get("note"), 1000);
   const file = f.file.files[0], late = file && !fileOk(file);
   if (name.length < 2) { err.textContent = "اكتب اسمك."; $("#fName").focus(); return; }
   if (!file && note.length < 4) { err.textContent = "ارفع المنهج أو اكتب الفصول اللي عليك، عشان نعرف وش نشرح."; $("#fNote").focus(); return; }
