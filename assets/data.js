@@ -12,8 +12,8 @@ window.SAHRA = {
     replyPromise: "في نفس اليوم، وغالبًا خلال ساعة من ٣ العصر لـ ٣ الفجر بتوقيت السعودية",
     meetings: {
       offerOn: true, offerName: "عرض الفاينل", offerPct: 50,
-      private: { full: 60, offer: 30 },
-      group:   { full: 40, offer: 20, max: 6 }
+      /* مفيش أسعار هنا: الملف ده علني، والسعر بيتقال للطالب على الخاص */
+      group: { max: 6 }
     }
   },
 

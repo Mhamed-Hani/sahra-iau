@@ -10,7 +10,6 @@ const cleanSrc = s => (s || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice
 let utm = ""; try { const u = JSON.parse(localStorage.getItem("sahra_iau_utm") || "null"); if (u && u.exp > Date.now()) utm = u.s; } catch(e){}
 { const inU = cleanSrc(qs.get("utm_source")); if (inU && !utm) { utm = inU; try { localStorage.setItem("sahra_iau_utm", JSON.stringify({ s: utm, exp: Date.now() + 30 * 864e5 })); } catch(e){} } }
 
-const rate = k => M.offerOn ? M[k].offer : M[k].full;
 /* أول كلمة في العرض ("ميتنج" / "نسجّلك") هي اللي رسايل الشيت بتعرف بيها نوع الطلب: ما تغيّرهاش */
 const SVC = [
   { k: "private", name: "ميتنج خاص", long: "ميتنج خاص لك لحالك (بالساعة)", note: "لك لحالك، على منهجك" },
