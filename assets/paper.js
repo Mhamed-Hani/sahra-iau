@@ -28,8 +28,13 @@ const dayTxt = d => ({1:"بكرة",2:"بعد يومين",3:"بعد ٣ أيام",
 const st = {
   c: D.order.includes(qs.get("c")) ? qs.get("c") : "calc1",
   d: [1,2,3,6,14].includes(+qs.get("d")) ? +qs.get("d") : 6,
-  s: SVC.some(x => x.k === qs.get("s")) ? qs.get("s") : "private"
+  s: SVC.some(x => x.k === qs.get("s")) ? qs.get("s") : "custom",
+  opt: null, auto: true
 };
+if (SVC.some(x => x.k === qs.get("s"))) { st.opt = meet(st.s) ? "meet" : "custom"; st.auto = false; }
+const opt = () => D.options.find(x => x.id === st.opt);
+/* العرض المختار على ورقة الاختبار يحدد الخدمة في الاستمارة */
+const svcFor = o => o === "meet" ? (meet(st.s) ? st.s : "private") : "custom";
 
 const sel = (el, items) => el.innerHTML = items.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
 sel($("#subj"), D.order.map(k => [k, cl(k)]));
@@ -43,17 +48,18 @@ else $("#offerbar").classList.remove("on");
 
 const prTag = k => askA(k === "group" ? "الميتنج الجماعي" : "الميتنج الخاص");
 $("#offList").innerHTML = [
-  { t: "ميتنج خاص", n: "المدرس معك لحالك", pr: prTag("private"), badge: M.offerOn ? M.offerName : "", s: "private", b: "احجز خاص",
-    has: ["على المنهج اللي ترفعه", "تسأل وتوقف وقت ما تبغى", "بالساعة، وعدد الساعات نتفق عليه معك"] },
-  { t: "ميتنج جماعي", n: `${ar(M.group.max)} طلاب بحد أقصى من نفس المقرر`, pr: prTag("group"), badge: "أرخص من الخاص", s: "group", b: "احجز مكانك",
-    has: ["مكالمة فيديو لطلاب نفس المقرر", "سؤالك ينجاوب لأن العدد صغير", "مراجعة على منهجكم قبل الاختبار"] },
-  { t: "نسجّلك الجزء اللي عليك", n: "شرح مسجّل على منهجك أنت", pr: askA("شرح مسجّل للجزء اللي عليّ"), s: "custom", b: "ارفع منهجك",
-    has: ["ترفع الفصول اللي عليك (PDF أو صورة)", "تشوف فيديو تجريبي من ملفاتك قبل ما تقرر", "تذاكر وتعيد في الوقت اللي يناسبك"] }
-].map((o, i) => `<div class="paper ${i % 2 ? "tilt2" : "tilt"}">
+  { t: "شرح مسجّل مجاني", n: "على يوتيوب", pr: "مجاني", b: "افتح قناتنا", go: C.youtube, ext: true,
+    has: ["ننزّله مادة مادة", "مو مرتّب على مقرر الإمام بالضبط", "تذاكر وتعيد في الوقت اللي يناسبك"] },
+  { t: "منهجك أنت", n: "ارفع الجزء اللي عليك ونشرحه لك", pr: askA("تسجيل مخصوص للجزء اللي عليّ"), badge: "تسجيل أو ميتنج خاص", s: "custom", b: "ارفع منهجك واحجز", go: "#book",
+    has: ["ارفع المنهج أو الفصول اللي عليك (PDF أو صورة)", "نسجّله لك شرح، أو نسوي معك ميتنج خاص لين تخلّصه", "تشوف فيديو تجريبي من ملفاتك قبل ما تقرر"] },
+  { t: "ميتنج جماعي", n: `${ar(M.group.max)} طلاب بحد أقصى من نفس المقرر`, pr: prTag("group"), badge: "أرخص من الخاص", s: "group", b: "احجز مكانك", go: "#book",
+    has: ["مكالمة فيديو لطلاب نفس المقرر", "سؤالك ينجاوب لأن العدد صغير", "مراجعة على منهجكم قبل الاختبار"] }
+].map((o, i) => `<div class="paper ${i % 2 ? "tilt2" : "tilt"}${i === 1 ? " reco" : ""}">${i === 1 ? '<span class="rec">الأنسب للفاينل</span>' : ""}
   <h4>${esc(o.t)}</h4><p style="margin:0;color:var(--muted)">${esc(o.n)}</p>${o.badge ? `<span class="badge">${esc(o.badge)}</span>` : ""}
   <div class="pr">${o.pr}</div><ul>${o.has.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-  <div class="foot"><a class="go" href="#book" data-svc="${o.s}">${esc(o.b)}</a></div></div>`).join("");
-$("#offList").addEventListener("click", e => { const a = e.target.closest("[data-svc]"); if (!a) return; st.s = a.dataset.svc; render(); });
+  <div class="foot"><a class="go" href="${o.go}"${o.s ? ` data-svc="${o.s}"` : ""}${o.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(o.b)}</a></div></div>`).join("");
+/* أي زر عليه data-svc بيختار العرض في الاستمارة قبل ما ينزل لها */
+document.addEventListener("click", e => { const a = e.target.closest("[data-svc]"); if (!a) return; st.s = a.dataset.svc; st.opt = meet(st.s) ? "meet" : "custom"; st.auto = false; render(); });
 
 $("#sign").textContent = D.teacher.name; $("#tName").textContent = D.teacher.name; $("#tLine").textContent = D.teacher.line;
 $("#facts").innerHTML = D.teacher.facts.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
@@ -72,11 +78,16 @@ function render(){
   $("#a1").textContent = d <= 3
     ? "أيوه نبدأ الحين: ارفع الجزء اللي عليك، ونمشي على الأهم فيه ونحل مسائل."
     : "أيوه، فيه وقت: نمشي على الفصول اللي عليك واحد واحد، ونحل على كل فصل.";
-  $("#opts").innerHTML = SVC.map((x,i) => `<li><button type="button" data-id="${x.k}" aria-pressed="${x.k === st.s}">
-    <span class="l">${letters[i]}</span><span class="n">${esc(x.name)}<small>${esc(x.note)}</small></span>
-    <span class="p">${meet(x.k) && M.offerOn ? "<small>عرض الفاينل</small>" : ""}</span>
-    <svg viewBox="0 0 580 60" preserveAspectRatio="none" aria-hidden="true"><path d="${ring}"/></svg></button></li>`).join("");
-  $("#goTop").textContent = `سلّم الورقة واحجز ${meet(st.s) ? svcOf(st.s).name : "شرحك"}`;
+  if (st.auto) { st.opt = d <= 2 ? "meet" : "custom"; st.s = svcFor(st.opt); }
+  $("#opts").innerHTML = D.options.map((p,i) => `<li><button type="button" data-id="${p.id}" aria-pressed="${p.id === st.opt}">
+    <span class="l">${letters[i]}</span><span class="n">${esc(p.name)}<small>${esc(p.note)}</small></span>
+    <svg viewBox="0 0 580 60" preserveAspectRatio="none" aria-hidden="true"><path d="${ring}"/></svg>
+    ${p.id === st.opt && st.auto ? '<span class="tip">الأنسب لك</span>' : ""}</button></li>`).join("");
+  $("#inc").innerHTML = `<ul>${opt().has.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`;
+  const top = $("#goTop"), free = st.opt === "free";
+  top.textContent = free ? "افتح قناتنا" : st.opt === "meet" ? "سلّم الورقة واحجز ميتنج" : "سلّم الورقة وارفع منهجك";
+  top.href = free ? C.youtube : "#book";
+  if (free) { top.target = "_blank"; top.rel = "noopener"; delete top.dataset.svc; } else { top.removeAttribute("target"); top.dataset.svc = svcFor(st.opt); }
 
   const tags = [c.code, c.term].filter(Boolean).join(" · ");
   $("#sylSub").textContent = `${c.name}${tags ? ` (${tags})` : ""} لطلاب ${C.uni}. ` + (c.chapters ? "المواضيع من منهج السنة اللي فاتت على كتاب Thomas، ومنهجك اللي ترفعه هو المرجع." : "منهجك اللي ترفعه هو المرجع.");
@@ -87,9 +98,9 @@ function render(){
 
   $("#fSubj").value = st.c; $("#fSvc").value = st.s; $("#fExam").value = dayTxt(d);
   formSum();
-  $("#dPkg").textContent = svcOf(st.s).name;
-  $("#dPr").textContent = meet(st.s) && M.offerOn ? M.offerName : "اسأل عن السعر";
-  try { history.replaceState(null, "", `?c=${st.c}${d !== 6 ? "&d=" + d : ""}${st.s !== "private" ? "&s=" + st.s : ""}${location.hash}`); } catch(e){}
+  $("#dPkg").textContent = "تسجيل مخصوص أو ميتنج";
+  $("#dPr").textContent = "اسأل عن السعر";
+  try { history.replaceState(null, "", `?c=${st.c}${d !== 6 ? "&d=" + d : ""}${!st.auto && st.opt !== "free" ? "&s=" + st.s : ""}${location.hash}`); } catch(e){}
 }
 
 function formSum(){
@@ -101,11 +112,11 @@ function formSum(){
   $("#hint").textContent = `الرد ${C.replyPromise}.`;
 }
 
-$("#opts").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.s = b.dataset.id; render(); });
+$("#opts").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.opt = b.dataset.id; st.auto = false; if (st.opt !== "free") st.s = svcFor(st.opt); render(); });
 $("#subj").value = st.c; $("#days").value = String(st.d);
 $("#subj").onchange = e => { st.c = e.target.value; render(); };
 $("#days").onchange = e => { st.d = +e.target.value; render(); };
-$("#fSvc").addEventListener("change", e => { st.s = e.target.value; render(); });
+$("#fSvc").addEventListener("change", e => { st.s = e.target.value; st.opt = meet(st.s) ? "meet" : "custom"; st.auto = false; render(); });
 $("#fSubj").addEventListener("change", e => { if (D.courses[e.target.value]) { st.c = e.target.value; render(); } else formSum(); });
 
 /* ─── الإرسال لسيرفر سهرة (نفس الشيت). نفس حدود Code.gs ─── */
